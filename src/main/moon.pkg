@@ -1,8 +1,6 @@
 import {
   "mizchi/layout" @lib,
-  "mizchi/layout/types" @types,
+  "mizchi/layout/types",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

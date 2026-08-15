@@ -35,4 +35,3 @@ pub fn resolve_relative_inset_offsets(@types.Rect[@types.Dimension], Double, Dou
 // Type aliases
 
 // Traits
-

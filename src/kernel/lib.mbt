@@ -91,7 +91,7 @@ pub fn resolve_flex_axis(
     @types.Column | @types.ColumnReverse => false
   }
   let is_row = if vertical_writing {
-    not(direction_is_row)
+    !direction_is_row
   } else {
     direction_is_row
   }
@@ -100,7 +100,7 @@ pub fn resolve_flex_axis(
     _ => false
   }
   let is_reverse = if direction_is_row && rtl {
-    not(direction_reverse)
+    !direction_reverse
   } else {
     direction_reverse
   }
@@ -213,11 +213,11 @@ pub fn apply_aspect_ratio_after_constraints(
 ) -> (Double, Double) {
   match aspect_ratio {
     Some(ar) if ar > 0.0 =>
-      if height_has_constraint && not(width_has_constraint) {
+      if height_has_constraint && !width_has_constraint {
         (height * ar, height)
-      } else if not(height_has_constraint) && width_has_constraint {
+      } else if !height_has_constraint && width_has_constraint {
         (width, width / ar)
-      } else if not(height_has_constraint) && not(width_has_constraint) {
+      } else if !height_has_constraint && !width_has_constraint {
         (width, width / ar)
       } else {
         (width, height)
@@ -355,7 +355,7 @@ pub fn compute_grid_absolute_self_position(
   start_inset_is_none : Bool,
   end_inset_is_none : Bool,
 ) -> Double {
-  if not(start_inset_is_none && end_inset_is_none) {
+  if !(start_inset_is_none && end_inset_is_none) {
     return base_position
   }
   match align_self {

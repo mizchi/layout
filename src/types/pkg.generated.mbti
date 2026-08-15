@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "mizchi/layout/types"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
 
 // Errors
@@ -13,8 +17,7 @@ pub(all) enum AlignSelf {
   Center
   Stretch
   Baseline
-}
-pub impl Eq for AlignSelf
+} derive(Eq, @debug.Debug)
 pub impl Show for AlignSelf
 
 pub(all) enum Alignment {
@@ -28,8 +31,7 @@ pub(all) enum Alignment {
   SpaceEvenly
   Stretch
   Baseline
-}
-pub impl Eq for Alignment
+} derive(Eq, @debug.Debug)
 pub impl Show for Alignment
 
 pub(all) enum Dimension {
@@ -39,8 +41,7 @@ pub(all) enum Dimension {
   MinContent
   MaxContent
   FitContent(Double)
-}
-pub impl Eq for Dimension
+} derive(Eq, @debug.Debug)
 pub impl Show for Dimension
 
 pub(all) enum FlexDirection {
@@ -48,8 +49,7 @@ pub(all) enum FlexDirection {
   RowReverse
   Column
   ColumnReverse
-}
-pub impl Eq for FlexDirection
+} derive(Eq, @debug.Debug)
 pub impl Show for FlexDirection
 
 pub(all) struct Rect[T] {
@@ -63,4 +63,3 @@ pub fn[T] Rect::new(T, T, T, T) -> Self[T]
 // Type aliases
 
 // Traits
-

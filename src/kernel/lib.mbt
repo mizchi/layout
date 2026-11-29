@@ -11,7 +11,7 @@
 pub fn compute_justify(
   justify : @types.Alignment,
   free_space : Double,
-  item_count : Int,
+  item_count : Int32,
 ) -> (Double, Double) {
   if item_count == 0 {
     return (0.0, 0.0)
@@ -104,7 +104,7 @@ pub fn resolve_flex_axis(
   } else {
     direction_reverse
   }
-  { direction_is_row, is_row, is_reverse }
+  { direction_is_row, is_row, is_reverse, }
 }
 
 ///|
@@ -452,7 +452,7 @@ pub fn align_content_tracks(
   let total_track_size = last_track.position + last_track.size
   let free_space = container_size - total_track_size
   let track_count = aligned.length()
-  let effective_indices : Array[Int] = []
+  let effective_indices : Array[Int32] = []
   for i = 0; i < track_count; i = i + 1 {
     if aligned[i].size > 0.0 {
       effective_indices.push(i)

@@ -10,6 +10,7 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum AlignSelf {
   Auto
   Start
@@ -17,9 +18,10 @@ pub(all) enum AlignSelf {
   Center
   Stretch
   Baseline
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for AlignSelf
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Alignment {
   Start
   End
@@ -31,9 +33,10 @@ pub(all) enum Alignment {
   SpaceEvenly
   Stretch
   Baseline
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for Alignment
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Dimension {
   Length(Double)
   Percent(Double)
@@ -41,15 +44,16 @@ pub(all) enum Dimension {
   MinContent
   MaxContent
   FitContent(Double)
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for Dimension
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FlexDirection {
   Row
   RowReverse
   Column
   ColumnReverse
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for FlexDirection
 
 pub(all) struct Rect[T] {

@@ -1,25 +1,28 @@
 ///|
 test "compute_justify basic distribution" {
-  let (start, gap) = compute_justify(@types.SpaceBetween, 90.0, 4)
+  let (start, gap) = @layout.compute_justify(@types.SpaceBetween, 90.0, 4)
   assert_eq(start, 0.0)
   assert_eq(gap, 30.0)
 }
 
 ///|
 test "compute_align_offset center" {
-  let offset = compute_align_offset(@types.Center, 40.0)
+  let offset = @layout.compute_align_offset(@types.Center, 40.0)
   assert_eq(offset, 20.0)
 }
 
 ///|
 test "resolve_align_self maps auto to parent alignment" {
-  let resolved = resolve_align_self(@types.AlignSelf::Auto, @types.FlexEnd)
+  let resolved = @layout.resolve_align_self(
+    @types.AlignSelf::Auto,
+    @types.FlexEnd,
+  )
   assert_eq(resolved, @types.FlexEnd)
 }
 
 ///|
 test "compute_align_self_offset auto follows parent alignment" {
-  let offset = compute_align_self_offset(
+  let offset = @layout.compute_align_self_offset(
     @types.AlignSelf::Auto,
     @types.End,
     30.0,
@@ -29,22 +32,24 @@ test "compute_align_self_offset auto follows parent alignment" {
 
 ///|
 test "resolve_auto_margin_pair centers when both auto" {
-  let (start, end) = resolve_auto_margin_pair(true, true, 3.0, 5.0, 20.0)
+  let (start, end) = @layout.resolve_auto_margin_pair(
+    true, true, 3.0, 5.0, 20.0,
+  )
   assert_eq(start, 10.0)
   assert_eq(end, 10.0)
 }
 
 ///|
 test "clamp_value applies max then min (min wins on conflict)" {
-  let clamped1 = clamp_value(120.0, 10.0, 100.0)
+  let clamped1 = @layout.clamp_value(120.0, 10.0, 100.0)
   assert_eq(clamped1, 100.0)
-  let clamped2 = clamp_value(50.0, 80.0, 40.0)
+  let clamped2 = @layout.clamp_value(50.0, 80.0, 40.0)
   assert_eq(clamped2, 80.0)
 }
 
 ///|
 test "clamp_size_with_box_min enforces box minimum and max constraints" {
-  let (w, h) = clamp_size_with_box_min(
+  let (w, h) = @layout.clamp_size_with_box_min(
     5.0, 3.0, 0.0, 100.0, 0.0, 100.0, 12.0, 8.0,
   )
   assert_eq(w, 12.0)
@@ -53,7 +58,7 @@ test "clamp_size_with_box_min enforces box minimum and max constraints" {
 
 ///|
 test "apply_aspect_ratio_after_constraints width driver" {
-  let (w, h) = apply_aspect_ratio_after_constraints(
+  let (w, h) = @layout.apply_aspect_ratio_after_constraints(
     80.0,
     10.0,
     Some(2.0),
@@ -66,7 +71,7 @@ test "apply_aspect_ratio_after_constraints width driver" {
 
 ///|
 test "resolve_relative_inset_axis_offset uses negative end when start auto" {
-  let y = resolve_relative_inset_axis_offset(
+  let y = @layout.resolve_relative_inset_axis_offset(
     @types.Auto,
     @types.Length(12.0),
     Some(100.0),
@@ -76,7 +81,7 @@ test "resolve_relative_inset_axis_offset uses negative end when start auto" {
 
 ///|
 test "resolve_relative_inset_offsets resolves x/y with optional height context" {
-  let (x, y) = resolve_relative_inset_offsets(
+  let (x, y) = @layout.resolve_relative_inset_offsets(
     {
       left: @types.Auto,
       right: @types.Percent(0.1),

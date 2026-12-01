@@ -1,11 +1,12 @@
 ///|
 /// Flex direction.
+#derive(Eq, Debug)
 pub(all) enum FlexDirection {
   Row
   RowReverse
   Column
   ColumnReverse
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for FlexDirection with fn output(self, logger) {
@@ -19,6 +20,7 @@ pub impl Show for FlexDirection with fn output(self, logger) {
 
 ///|
 /// Alignment for justify-content, align-items and similar properties.
+#derive(Eq, Debug)
 pub(all) enum Alignment {
   Start
   End
@@ -30,7 +32,7 @@ pub(all) enum Alignment {
   SpaceEvenly
   Stretch
   Baseline
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for Alignment with fn output(self, logger) {
@@ -50,6 +52,7 @@ pub impl Show for Alignment with fn output(self, logger) {
 
 ///|
 /// Align-self value.
+#derive(Eq, Debug)
 pub(all) enum AlignSelf {
   Auto
   Start
@@ -57,7 +60,7 @@ pub(all) enum AlignSelf {
   Center
   Stretch
   Baseline
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for AlignSelf with fn output(self, logger) {
@@ -82,11 +85,12 @@ pub(all) struct Rect[T] {
 
 ///|
 pub fn[T] Rect::new(left : T, right : T, top : T, bottom : T) -> Rect[T] {
-  { left, right, top, bottom }
+  { left, right, top, bottom, }
 }
 
 ///|
 /// CSS dimension value.
+#derive(Eq, Debug)
 pub(all) enum Dimension {
   Length(Double)
   Percent(Double)
@@ -94,7 +98,7 @@ pub(all) enum Dimension {
   MinContent
   MaxContent
   FitContent(Double)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for Dimension with fn output(self, logger) {
